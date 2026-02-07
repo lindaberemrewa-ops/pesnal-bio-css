@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    
+    <style>
+    :root{
+      --green-900: #08381f;
+      --green-700: #116b3b;
+      --green-500: #198754;
+      --green-300: #9fe6b8;
+      --bg: #f6fff9;
+      --muted: #6b7a6b;
+      --accent: var(--green-700);
+      --max-width: 900px;
+      --radius: 14px;
+      --glass: rgba(255,255,255,0.6);
+      font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+    }
+    h1,h2,h3,h4,h5,h6
+    {
+      color: #116b3b;
+    }
+
+    
+    *{box-sizing: border-box}
+    html,body{height:100%;margin:0;background:linear-gradient(180deg,var(--bg),#ecfff0);color:var(--green-900)}
+
+    .container{
+      max-width:var(--max-width);
+      margin:10px auto;
+      padding:14pxpx;
+    }
+
+    header.profile-card{
+      display:grid;
+      grid-template-columns: 120px 1fr;
+      gap:18px;
+      align-items:center;
+      background:linear-gradient(180deg,var(--glass),rgba(20, 225, 24, 0.45));
+      border-radius:var(--radius);
+      padding:18px;
+      box-shadow:0 6px 22px rgba(0, 0, 0, 0.08);
+      border:1px solid rgba(0, 216, 115, 0.08);
+    }
+
+    /* avatar */
+    .avatar{
+      width:120px;height:120px;border-radius:12px;display:flex;align-items:center;justify-content:center;
+      background:linear-gradient(135deg,var(--green-700),var(--green-500));
+      color:white;font-weight:700;font-size:28px;letter-spacing:0.6px;
+      box-shadow:0 8px 18px rgba(17,107,59,0.12);
+    }
+
+    h1{margin:0;font-size:1.6rem}
+    .sub{color:var(--muted);margin-top:6px;font-size:0.95rem}
+
+    .tags{margin-top:10px;display:flex;gap:8px;flex-wrap:wrap}
+    .tag{background:hsla(62, 100%, 95%, 0.85);color:var(--green-700);padding:6px 10px;border-radius:8px;font-size:0.9rem}
+
+    main{margin-top:18px;display:grid;grid-template-columns:1fr 320px;gap:18px}
+
+    section.card{
+      background:white;border-radius:12px;padding:18px;border:1px solid rgba(3, 42, 19, 0.03);
+      box-shadow:0 6px 20px rgba(9,40,22,0.03);
+    }
+    
+
+    /* About area */
+    .lead{font-size:1rem;line-height:1.6;color:var(--green-900)}
+
+    .lists{display:flex;gap:12px;margin-top:12px}
+    ul,ol{margin:8px 0 0 18px}
+
+    /* right column */
+    .profile-stats{display:flex;flex-direction:column;gap:12px}
+    .stat{display:flex;justify-content:space-between;align-items:center;padding:10px;border-radius:10px;background:linear-gradient(180deg,var(--green-300),#ffffff);}
+    .stat strong{font-size:1.05rem}
+    .project{margin-top:8px}
+
+    /* CTA */
+    .cta{display:inline-block;margin-top:14px;padding:10px 14px;border-radius:10px;background:var(--accent);color:white;text-decoration:none;font-weight:600}
+
+    footer{margin-top:18px;text-align:center;color:var(--muted);font-size:0.9rem}
+
+    /* responsive */
+    @media (max-width:880px){
+      main{grid-template-columns:1fr}
+      header.profile-card{grid-template-columns: 96px 1fr}
+      .avatar{width:96px;height:96px;font-size:22px}
+      .container{padding:16px;margin:16px}
+    }
+
+    @media (max-width:420px){
+      header.profile-card{padding:14px}
+      .tag{font-size:0.85rem;padding:6px 8px}
+    }
+
+    /* small utility */
+    .muted{color:var(--muted)}
+    /* ===== HOVER TRANSITIONS ===== */
+
+/* smooth transitions on all interactive elements */
+.card,
+.avatar,
+.tag,
+.stat,
+.cta {
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+/* avatar hover */
+.avatar:hover {
+  transform: scale(1.05) rotate(2deg);
+  box-shadow: 0 10px 25px rgba(17, 107, 59, 0.25);
+}
+
+/* card hover */
+.card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 10px 28px rgba(9, 40, 22, 0.12);
+}
+
+/* tags hover */
+.tag:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 4px 12px rgba(25, 135, 84, 0.25);
+}
+
+/* stats hover */
+.stat:hover {
+  transform: translateY(-4px) scale(1.02);
+  box-shadow: 0 6px 20px rgba(17, 107, 59, 0.18);
+}
+
+/* CTA hover */
+.cta:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 6px 16px rgba(25, 135, 84, 0.45);
+  background: var(--green-500);
+}
+
+/* contact links hover */
+.contact-section a:hover {
+  color: var(--green-700);
+  text-decoration: underline;
+  transition: color 0.3s ease;
+}
+
+  </style>
+</head>
+<body>
+     <div class="container">
+
+      <header class="profile-card" aria-labelledby="profile-name">
+        <img src="assets/images/linda (1).jpg" alt="Linda Mrewa"
+          class="avatar">
+
+        <div>
+          <h1 id="profile-name">Linda Mrewa</h1>
+          <div class="sub">Designer • Developer for films • Web‑dev learner •
+            Inspiring women in business</div>
+
+          <div class="tags" aria-hidden="true">
+            <span class="tag">Web Development</span>
+            <span class="tag">Film Design</span>
+            <span class="tag">Novel Reader</span>
+            <span class="tag">Bootlink (in progress)</span>
+          </div>
+        </div>
+      </header>
+
+      <main>
+        <section class="card" aria-labelledby="about-heading">
+          <h2 id="about-heading">About me</h2>
+          <p class="lead">Hello — I'm <strong>Linda Mrewa</strong>. I'm a
+            passionate learner of web development and a designer &amp; developer
+            working in the film space. I love reading novels in my free time and
+            I enjoy bringing stories to life visually. I'm currently developing
+            a filming website called <em>Bootlink</em>, and I focus on inspiring
+            other women to think business‑first while pursuing creative
+            careers.</p>
+
+          <div class="lists">
+            <div style="flex:1">
+              <h3>What I do</h3>
+              <ul>
+                <li>Design and develop  websites and interfaces</li>
+                <li>Learn modern web technologies and best practices</li>
+                <li>Plan and prototype film design projects</li>
+                <li>Design logos and fliyers for multifuntions</li>
+                <li>Desighn online websites fliyers and logos </li>
+              </ul>
+            </div>
+
+            <div style="flex:1">
+              <h3>Interests &amp; hobbies</h3>
+              <ol>
+                <li>Reading novels — fiction &amp; historical stories</li>
+                <li>Watching and analyzing films</li>
+                <li>Learning UI/UX patterns</li>
+                <li>Reding the bible at some point</li>
+              </ol>
+            </div>
+          </div>
+
+          <p class="muted" style="margin-top:14px"> </p>
+            
+
+          <a class="cta" href="#projects">See projects</a>
+        </section>
+
+        <aside class="profile-stats">
+          <div class="card" id="quick-facts">
+            <h3>Quick facts</h3>
+            <div class="stat"><span>Location</span><strong>Harare,
+                Zimbabwe</strong></div>
+            <div class="stat"><span>Pronouns</span><strong>She /
+                Her</strong></div>
+            <div class="stat"><span>Role</span><strong>Designer &amp;
+                Developer</strong></div>
+          </div>
+
+          <div class="card project" id="projects">
+            <h3>Current project</h3>
+            <p style="margin:8px 0 0">Bootlink — a filming website I'm
+              developing that showcases film projects, reels and resources for
+              filmmakers.</p>
+          </div>
+
+          <div class="card">
+            <h3>Get in touch</h3>
+            <p class="muted" style="margin:6px 0 0"></p>
+          </div>
+
+          <div class="contact-section">
+            <h2>Get in Touch</h2>
+
+            <p class="info">
+              📧 <strong>Email:</strong>
+              <a
+                href="mailto:lindaberemrewa@gmail.com">lindaberemrewa@gmail.com</a>
+            </p>
+
+            <p class="info">
+              📞 <strong>Phone:</strong>
+              <a href="tel:0713146906">071 314 6906</a>
+            </p>
+          </div>
+        </aside>
+      </main>
+
+      <footer>
+        <p>&copy; <span id="year">2025</span> Linda Mrewa — Created with care •
+        </p>
+      </footer>
+    </div>
+    
+</body>
+</html>
